@@ -1,0 +1,37 @@
+
+version: "2.4"
+services:
+
+
+  rtsp-server_mediamtx7554:
+    image: aler9/rtsp-simple-server:v0.23.5
+    container_name: rtsp-server_mediamtx7554
+    restart: unless-stopped
+    network_mode: "host"	
+#    ports:
+#      - "7554:8554"
+#    depends_on:
+#      rtsp-server_nginx-link-keeper:
+#        condition: service_started
+    volumes:
+      - ./7554-mediamtx.yml:/mediamtx.yml:ro
+
+  rtmp-server7554:
+    image: tiangolo/nginx-rtmp
+    container_name: rtmp-server7554
+    network_mode: "host"
+    restart: unless-stopped
+    volumes:
+      - ./7554-nginx.conf:/etc/nginx/nginx.conf:ro
+
+  rtsp-server_ffmpeg-stream-chokepoint7554:
+    image: linuxserver/ffmpeg:5.1.2
+    container_name: rtsp-server_ffmpeg-stream-_chokepoint7554
+    network_mode: "host"
+    restart: unless-stopped
+    depends_on:
+      rtsp-server_mediamtx7554:
+        condition: service_started
+    volumes:
+      - ./video/:/video/:ro
+    command: -re -f concat -safe 0 -i /video/concat.txt -vf scale=800:608,setsar=1 -c:v libx264 -preset ultrafast -tune zerolatency -profile:v baseline -level 4.0 -g 1 -b:v 4000k -f rtsp rtsp://127.0.0.1:7554/chokepoint

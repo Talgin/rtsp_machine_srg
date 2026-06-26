@@ -1,0 +1,14 @@
+paths:
+  all:
+    readUser: ""
+    readPass: ""
+
+rtspAddress: :7554
+rtmpAddress: :1938
+hlsAddress: :7888
+webrtcAddress: :7889
+# Add these parameters to change the UDP ports
+protocols: [tcp]  # Force TCP-only to avoid UDP conflicts
+# If you need UDP support, use these instead of protocols: [tcp]
+rtpAddress: :7000
+rtcpAddress: :7001
