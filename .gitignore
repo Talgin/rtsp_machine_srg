@@ -1,3 +1,5 @@
 video/*
 
 !video/.gitkeep
+
+!video/concat.txt

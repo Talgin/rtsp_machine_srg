@@ -34,4 +34,5 @@ services:
         condition: service_started
     volumes:
       - ./video/:/video/:ro
-    command: -re -f concat -safe 0 -i /video/concat.txt -vf scale=800:608,setsar=1 -c:v libx264 -preset ultrafast -tune zerolatency -profile:v baseline -level 4.0 -g 1 -b:v 4000k -f rtsp rtsp://127.0.0.1:7554/chokepoint
+    # command: -re -stream_loop -1 -i ./video/chokepoint.mp4 -c copy -f rtsp rtsp://127.0.0.1:7554/chokepoint
+    command: -re -stream_loop -1 -f concat -safe 0 -i /video/concat.txt -vf scale=800:608,setsar=1 -c:v libx264 -preset ultrafast -tune zerolatency -profile:v baseline -level 4.0 -g 1 -b:v 4000k -f rtsp rtsp://127.0.0.1:7554/chokepoint
